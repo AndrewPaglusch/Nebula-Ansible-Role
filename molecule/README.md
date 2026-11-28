@@ -4,9 +4,9 @@
 node can ping the other through Nebula.
 
 Run `lxd init --auto` on a new LXD server to set up storage and a bridged default
-profile. Guests need outbound access and the LXD host needs `/dev/net/tun`, which
-the test passes into each guest for Nebula. Run from the checkout with Python
-3.12–3.14, venv support and LXD access (the `lxd` group on a local Snap install):
+profile. Guests need outbound access and a usable `/dev/net/tun` for Nebula.
+Run from the checkout with Python 3.12–3.14, venv support and LXD access
+(the `lxd` group on a local Snap install):
 
 ```sh
 lxc project create local:nebula-ansible-testing -c features.images=false -c features.profiles=false

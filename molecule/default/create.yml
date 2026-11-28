@@ -9,10 +9,4 @@
 
     - ansible.builtin.command:
         argv: [lxc, launch, 'ubuntu:26.04', '{{ ansible_lxd_remote }}:{{ hostvars[item].ansible_host }}', --project, '{{ ansible_lxd_project }}']
-        # Give Nebula access to the kernel's TUN device inside each container.
-        stdin: |
-          devices:
-            tun:
-              type: unix-char
-              path: /dev/net/tun
       loop: '{{ groups.nebula_test }}'
