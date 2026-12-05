@@ -3,7 +3,6 @@ prerun: false
 dependency:
   name: galaxy
   options:
-    role-file: molecule/requirements.yml
     requirements-file: molecule/requirements.yml
 driver:
   name: default
@@ -23,6 +22,7 @@ provisioner:
       nebula_test:
         ansible_connection: community.general.lxd
         ansible_python_interpreter: /usr/bin/python3
+        nebula_version: '1.12.0'
         nebula_lighthouse_internal_ip_addr: 10.43.0.1
     host_vars:
       lighthouse:
@@ -34,4 +34,4 @@ provisioner:
         ansible_host: nebula-smoke-node2
         nebula_internal_ip_addr: 10.43.0.3
 scenario:
-  test_sequence: [dependency, destroy, create, prepare, converge, verify, destroy]
+  test_sequence: [dependency, destroy, create, converge, verify, destroy]

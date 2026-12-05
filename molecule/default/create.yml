@@ -3,10 +3,12 @@
   hosts: localhost
   gather_facts: false
   tasks:
-    - ansible.builtin.assert:
+    - name: Require a dedicated LXD project
+      ansible.builtin.assert:
         that: ansible_lxd_project not in ['', 'default']
         fail_msg: Use a dedicated LXD project for the smoke test.
 
-    - ansible.builtin.command:
+    - name: Launch each Ubuntu test container
+      ansible.builtin.command:
         argv: [lxc, launch, 'ubuntu:26.04', '{{ ansible_lxd_remote }}:{{ hostvars[item].ansible_host }}', --project, '{{ ansible_lxd_project }}']
       loop: '{{ groups.nebula_test }}'

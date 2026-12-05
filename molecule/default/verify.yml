@@ -3,13 +3,9 @@
   hosts: node1
   gather_facts: false
   tasks:
-    - ansible.builtin.slurp:
-        src: /opt/nebula/config.yml
-      register: nebula_config
-
-    - name: Ping node2 through the configured tunnel
+    - name: Ping node2 through the Nebula tunnel
       ansible.builtin.command:
-        argv: [ping, -I, '{{ (nebula_config.content | b64decode | from_yaml).tun.dev }}', -n, -c, '1', -W, '2', '{{ hostvars.node2.nebula_internal_ip_addr }}']
+        argv: [ping, -I, neb0, -n, -c, '1', -W, '2', '{{ hostvars.node2.nebula_internal_ip_addr }}']
       register: ping_result
       until: ping_result.rc == 0
       # Allow the nodes to register again after the role restarts the lighthouse.
