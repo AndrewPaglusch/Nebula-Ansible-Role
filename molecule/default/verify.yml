@@ -1,0 +1,14 @@
+---
+- name: Verify node-to-node Nebula connectivity
+  hosts: node1
+  gather_facts: false
+  tasks:
+    - name: Ping node2 through the Nebula tunnel
+      ansible.builtin.command:
+        argv: [ping, -I, neb0, -n, -c, '1', -W, '2', '{{ hostvars.node2.nebula_internal_ip_addr }}']
+      register: ping_result
+      until: ping_result.rc == 0
+      # Allow the nodes to register again after the role restarts the lighthouse.
+      retries: 30
+      delay: 2
+      changed_when: false
