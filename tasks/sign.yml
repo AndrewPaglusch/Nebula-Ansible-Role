@@ -59,6 +59,7 @@
   when: not cert_stat.stat.exists or current_cert_ip != nebula_internal_ip_addr|string + '/' + nebula_network_cidr|string or (current_cert_groups | sort) != (nebula_cert_groups | sort)
 
 - name: Ensure lighthouse has hosts file entry for node
+  throttle: 1
   lineinfile:
     path: /etc/hosts
     line: "{{ nebula_internal_ip_addr }} {{ inventory_hostname }}.neb"
